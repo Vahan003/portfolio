@@ -113,6 +113,8 @@
       }
       html {
         scroll-behavior: smooth;
+        -webkit-text-size-adjust: 100%;
+        text-size-adjust: 100%;
       }
       body {
         background: var(--bg);
@@ -152,6 +154,7 @@
         scroll-margin-top: 80px;
       }
       .wrap {
+        width: 100%;
         max-width: 1020px;
         margin: 0 auto;
         padding: 0 clamp(20px, 5vw, 48px);
@@ -699,14 +702,19 @@
         color: var(--acid);
         font-weight: 500;
       }
-      @media (max-width: 900px) {
+      @media (max-width: 900px), (hover: none) and (pointer: coarse) {
         .hero {
-          align-items: flex-end;
+          align-items: center;
         }
         .hero-inner {
-          padding-bottom: 18vh;
+          padding-top: 64px;
+          padding-bottom: 48px;
         }
-        .hero-panel {
+        #cloud,
+        .hero-panel,
+        .theme-picker .tp-div,
+        .theme-picker .vol-slider,
+        .theme-picker .audio-btn {
           display: none;
         }
       }
@@ -763,6 +771,7 @@
         gap: 16px;
       }
       .pcard {
+        min-width: 0;
         border: 1px solid var(--line);
         background: var(--panel);
         padding: 24px 26px;
@@ -861,7 +870,21 @@
         padding-top: 3px;
       }
       .spec dd {
+        min-width: 0;
+        overflow-wrap: anywhere;
         color: var(--text);
+      }
+      @media (max-width: 480px) {
+        .spec {
+          grid-template-columns: 1fr;
+          row-gap: 2px;
+        }
+        .spec dt {
+          padding-top: 8px;
+        }
+        .spec dt:first-child {
+          padding-top: 0;
+        }
       }
       .spec dd i {
         font-style: normal;
@@ -894,6 +917,7 @@
       }
       .entry-body {
         max-width: 660px;
+        min-width: 0;
       }
       .entry-meta {
         font-family: var(--mono);
@@ -944,6 +968,7 @@
         border: 1px solid var(--line);
         padding: 1px 6px;
         border-radius: 3px;
+        overflow-wrap: anywhere;
       }
       .entry-body sup.hint-mark {
         color: var(--acid);
@@ -995,6 +1020,7 @@
         padding: 5px 0 5px 16px;
         margin: 22px 0;
         line-height: 2;
+        overflow-x: auto;
       }
       .math b {
         color: var(--code);
@@ -1034,12 +1060,15 @@
       }
 
       .code {
+        min-width: 0;
+        max-width: 100%;
         border: 1px solid var(--line);
         background: var(--codebg);
         margin: 22px 0;
       }
       .code figcaption {
         display: flex;
+        flex-wrap: wrap;
         /* justify-content: space-between; */
         gap: 12px;
         padding: 8px 14px;
@@ -1051,8 +1080,10 @@
         color: var(--dim);
       }
       .code pre {
+        max-width: 100%;
         padding: 16px 18px;
         overflow-x: auto;
+        -webkit-overflow-scrolling: touch;
         font-family: var(--mono);
         font-size: 0.73rem;
         line-height: 1.8;
@@ -1165,12 +1196,46 @@
 
       /* ============================== video player ==============================
          Auto-mounted: each .video-frame that declares
-         <video src="videos/<name>.mp4" preload="none" playsinline loop>
-         probes the file when it scrolls near. If the file exists the frame
-         flips to .is-live and shows this themed player; otherwise the
-         dashed "footage pending" placeholder stays as it was.            */
+         <video data-src="videos/<name>.mp4" preload="none" muted playsinline loop>
+         fetches and plays when it enters the viewport, pauses and resets to 0:00
+         when it leaves, and starts over from the beginning when scrolled back to. */
       .video-frame video {
         display: none;
+      }
+      .video-frame.is-loading {
+        border-style: solid;
+        border-color: var(--line);
+        background: #000;
+      }
+      .video-frame.is-loading > .play,
+      .video-frame.is-loading > .video-title,
+      .video-frame.is-loading > .video-hint {
+        display: none;
+      }
+      .video-frame.is-loading::before {
+        content: "";
+        position: static;
+        width: 24px;
+        height: 24px;
+        border: 2px solid var(--line2);
+        border-top-color: var(--acid);
+        border-radius: 50%;
+        animation: vp-spin 0.8s linear infinite;
+      }
+      .video-frame.is-loading::after {
+        content: "loading video…";
+        position: static;
+        margin-top: 6px;
+        font-family: var(--mono);
+        font-size: 0.6rem;
+        letter-spacing: 0.16em;
+        text-transform: uppercase;
+        color: var(--dim);
+      }
+      @keyframes vp-spin {
+        to {
+          transform: rotate(360deg);
+        }
       }
       .video-frame.is-live {
         display: block;
@@ -1412,6 +1477,8 @@
         padding-top: 6px;
       }
       .metric-row dd {
+        min-width: 0;
+        overflow-wrap: break-word;
         color: var(--text);
         line-height: 1.7;
       }
@@ -1448,6 +1515,7 @@
         padding-top: 6px;
       }
       .lesson p {
+        min-width: 0;
         margin: 0;
       }
       .lesson p strong {
@@ -1483,6 +1551,9 @@
       }
       .work-item:hover .work-index {
         color: var(--acid);
+      }
+      .work-main {
+        min-width: 0;
       }
       .work-main h3 {
         font-family: var(--disp);
@@ -1526,6 +1597,7 @@
         .work-stack {
           text-align: left;
           margin-top: 10px;
+          white-space: normal;
         }
       }
 
@@ -1535,10 +1607,14 @@
         gap: clamp(32px, 5vw, 64px);
         align-items: start;
       }
+      .about-text {
+        min-width: 0;
+      }
       .about-text p {
         margin-bottom: 18px;
       }
       .facts {
+        min-width: 0;
         display: flex;
         flex-direction: column;
         border-top: 1px solid var(--line);
@@ -2027,7 +2103,7 @@
 
                 <figure class="video-slot reveal">
                   <div class="video-frame">
-                    <video src="videos/deadzone_gameplay_intro.mp4" preload="none" playsinline loop></video>
+                    <video data-src="videos/deadzone_gameplay_intro.mp4" preload="none" muted playsinline loop></video>
                     <span class="play">▶</span>
                     <span class="video-title">deadzone_gameplay_intro.mp4</span>
                     <span class="video-hint"
@@ -2363,7 +2439,7 @@
 
                 <figure class="video-slot reveal">
                   <div class="video-frame">
-                    <video src="videos/billboard_aim_demo.mp4" preload="none" playsinline loop></video>
+                    <video data-src="videos/billboard_aim_demo.mp4" preload="none" muted playsinline loop></video>
                     <span class="play">▶</span>
                     <span class="video-title">billboard_aim_demo.mp4</span>
                     <span class="video-hint"
@@ -2432,7 +2508,7 @@
 
                 <figure class="video-slot reveal">
                   <div class="video-frame">
-                    <video src="videos/hud_and_menu_overlays.mp4" preload="none" playsinline loop></video>
+                    <video data-src="videos/hud_and_menu_overlays.mp4" preload="none" muted playsinline loop></video>
                     <span class="play">▶</span>
                     <span class="video-title">hud_and_menu_overlays.mp4</span>
                     <span class="video-hint"
@@ -2520,7 +2596,7 @@ src.start(0);</pre>
 
                 <figure class="video-slot reveal">
                   <div class="video-frame">
-                    <video src="videos/audio_layer_in_gameplay.mp4" preload="none" playsinline loop></video>
+                    <video data-src="videos/audio_layer_in_gameplay.mp4" preload="none" muted playsinline loop></video>
                     <span class="play">▶</span>
                     <span class="video-title">audio_layer_in_gameplay.mp4</span>
                     <span class="video-hint"
@@ -2590,7 +2666,7 @@ src.start(0);</pre>
 
                 <figure class="video-slot reveal">
                   <div class="video-frame">
-                    <video src="videos/swept_collision_anti_tunneling.mp4" preload="none" playsinline loop></video>
+                    <video data-src="videos/swept_collision_anti_tunneling.mp4" preload="none" muted playsinline loop></video>
                     <span class="play">▶</span>
                     <span class="video-title"
                       >swept_collision_anti_tunneling.mp4</span
@@ -2725,7 +2801,7 @@ src.start(0);</pre>
 
                 <figure class="video-slot reveal">
                   <div class="video-frame">
-                    <video src="videos/body_part_hits_demo.mp4" preload="none" playsinline loop></video>
+                    <video data-src="videos/body_part_hits_demo.mp4" preload="none" muted playsinline loop></video>
                     <span class="play">▶</span>
                     <span class="video-title">body_part_hits_demo.mp4</span>
                     <span class="video-hint"
@@ -2856,7 +2932,7 @@ src.start(0);</pre>
 
                 <figure class="video-slot reveal">
                   <div class="video-frame">
-                    <video src="videos/follow_camera_and_wall_clamp.mp4" preload="none" playsinline loop></video>
+                    <video data-src="videos/follow_camera_and_wall_clamp.mp4" preload="none" muted playsinline loop></video>
                     <span class="play">▶</span>
                     <span class="video-title"
                       >follow_camera_and_wall_clamp.mp4</span
@@ -2917,7 +2993,7 @@ b.dy -= (9.8 * dt) / b.spd;</pre
 
                 <figure class="video-slot reveal">
                   <div class="video-frame">
-                    <video src="videos/bullet_drop_demo.mp4" preload="none" playsinline loop></video>
+                    <video data-src="videos/bullet_drop_demo.mp4" preload="none" muted playsinline loop></video>
                     <span class="play">▶</span>
                     <span class="video-title">bullet_drop_demo.mp4</span>
                     <span class="video-hint"
@@ -3113,7 +3189,7 @@ nextIndex = (nextIndex + 1) % pool.size;</pre>
 
                 <figure class="video-slot reveal">
                   <div class="video-frame">
-                    <video src="videos/lighting_shadows_occlusion_demo.mp4" preload="none" playsinline loop></video>
+                    <video data-src="videos/lighting_shadows_occlusion_demo.mp4" preload="none" muted playsinline loop></video>
                     <span class="play">▶</span>
                     <span class="video-title"
                       >lighting_shadows_occlusion_demo.mp4</span
@@ -3226,7 +3302,7 @@ nextIndex = (nextIndex + 1) % pool.size;</pre>
 
                 <figure class="video-slot reveal">
                   <div class="video-frame">
-                    <video src="videos/character_animations_roll.mp4" preload="none" playsinline loop></video>
+                    <video data-src="videos/character_animations_roll.mp4" preload="none" muted playsinline loop></video>
                     <span class="play">▶</span>
                     <span class="video-title"
                       >character_animations_roll.mp4</span
@@ -3551,7 +3627,7 @@ nextIndex = (nextIndex + 1) % pool.size;</pre>
 
                 <figure class="video-slot reveal">
                   <div class="video-frame">
-                    <video src="videos/remote_players_interpolation.mp4" preload="none" playsinline loop></video>
+                    <video data-src="videos/remote_players_interpolation.mp4" preload="none" muted playsinline loop></video>
                     <span class="play">▶</span>
                     <span class="video-title"
                       >remote_players_interpolation.mp4</span
@@ -3835,7 +3911,7 @@ posHistory.push({
 
                 <figure class="video-slot reveal">
                   <div class="video-frame">
-                    <video src="videos/deterministic_spread_demo.mp4" preload="none" playsinline loop></video>
+                    <video data-src="videos/deterministic_spread_demo.mp4" preload="none" muted playsinline loop></video>
                     <span class="play">▶</span>
                     <span class="video-title"
                       >deterministic_spread_demo.mp4</span
@@ -3947,7 +4023,7 @@ posHistory.push({
 
                 <figure class="video-slot reveal">
                   <div class="video-frame">
-                    <video src="videos/server_debug_viewer.mp4" preload="none" playsinline loop></video>
+                    <video data-src="videos/server_debug_viewer.mp4" preload="none" muted playsinline loop></video>
                     <span class="play">▶</span>
                     <span class="video-title">server_debug_viewer.mp4</span>
                     <span class="video-hint"
@@ -4017,7 +4093,7 @@ posHistory.push({
 
                 <figure class="video-slot reveal">
                   <div class="video-frame">
-                    <video src="videos/frame_timeline_monitor.mp4" preload="none" playsinline loop></video>
+                    <video data-src="videos/frame_timeline_monitor.mp4" preload="none" muted playsinline loop></video>
                     <span class="play">▶</span>
                     <span class="video-title">frame_timeline_monitor.mp4</span>
                     <span class="video-hint"
@@ -6508,31 +6584,37 @@ posHistory.push({
             },
           };
         })();
-        /* unlock the AudioContext on the first gesture (autoplay policy) */
-        function unlockAudio() {
-          AudioFX.unlock();
-        }
-        window.addEventListener("pointerdown", unlockAudio, { once: true });
-        window.addEventListener("keydown", unlockAudio, { once: true });
+        var isMobile =
+          window.matchMedia("(hover: none) and (pointer: coarse)").matches ||
+          window.matchMedia("(max-width: 900px)").matches;
 
-        var audioBtn = document.getElementById("audioBtn");
-        function paintAudioBtn() {
-          var on = AudioFX.isOn();
-          audioBtn.classList.toggle("muted", !on);
-          audioBtn.setAttribute("aria-pressed", on ? "true" : "false");
-          audioBtn.title = on ? "Sound on" : "Sound off";
-        }
-        audioBtn.addEventListener("click", function () {
-          AudioFX.setOn(!AudioFX.isOn());
+        /* unlock the AudioContext on the first gesture (desktop only) */
+        if (!isMobile) {
+          function unlockAudio() {
+            AudioFX.unlock();
+          }
+          window.addEventListener("pointerdown", unlockAudio, { once: true });
+          window.addEventListener("keydown", unlockAudio, { once: true });
+
+          var audioBtn = document.getElementById("audioBtn");
+          function paintAudioBtn() {
+            var on = AudioFX.isOn();
+            audioBtn.classList.toggle("muted", !on);
+            audioBtn.setAttribute("aria-pressed", on ? "true" : "false");
+            audioBtn.title = on ? "Sound on" : "Sound off";
+          }
+          audioBtn.addEventListener("click", function () {
+            AudioFX.setOn(!AudioFX.isOn());
+            paintAudioBtn();
+          });
           paintAudioBtn();
-        });
-        paintAudioBtn();
 
-        var volSlide = document.getElementById("volSlide");
-        volSlide.value = String(Math.round(AudioFX.getVolume() * 100));
-        volSlide.addEventListener("input", function () {
-          AudioFX.setVolume(+volSlide.value / 100);
-        });
+          var volSlide = document.getElementById("volSlide");
+          volSlide.value = String(Math.round(AudioFX.getVolume() * 100));
+          volSlide.addEventListener("input", function () {
+            AudioFX.setVolume(+volSlide.value / 100);
+          });
+        }
 
         /* theme particle colors: accent (glow) + base */
         var THEMES = {
@@ -6553,10 +6635,39 @@ posHistory.push({
         markActiveTheme(
           document.documentElement.getAttribute("data-theme") || "green",
         );
+
+        var glowTarget = null;
+        var baseTarget = null;
+        function setTheme(name) {
+          if (!THEMES[name]) return;
+          document.documentElement.setAttribute("data-theme", name);
+          try {
+            localStorage.setItem("vm-theme", name);
+          } catch (e) {}
+          markActiveTheme(name);
+          if (glowTarget && baseTarget) {
+            glowTarget.set(
+              THEMES[name].glow[0],
+              THEMES[name].glow[1],
+              THEMES[name].glow[2],
+            );
+            baseTarget.set(
+              THEMES[name].base[0],
+              THEMES[name].base[1],
+              THEMES[name].base[2],
+            );
+          }
+          if (!isMobile) AudioFX.sweep();
+        }
+        themeSwatches.forEach(function (s) {
+          s.addEventListener("click", function () {
+            setTheme(s.getAttribute("data-set"));
+          });
+        });
+
         /* ================================================================
-           HERO - the VM mark as a particle cloud. Fixed camera; hold
-           right click to magnify, left click fires a radial impact
-           (heavy while magnified); touch: tap fires, long press magnifies.
+           HERO - the VM mark as a particle cloud. Desktop only; mobile
+           keeps the theme switcher without particles or particle audio.
            ================================================================ */
         var canvas = document.getElementById("cloud");
         var hero = document.querySelector(".hero");
@@ -6564,8 +6675,8 @@ posHistory.push({
         var readout = document.getElementById("readout");
         var ptsEl = document.getElementById("pts");
 
-        if (typeof THREE === "undefined") {
-          canvas.style.display = "none";
+        if (isMobile || typeof THREE === "undefined") {
+          if (canvas) canvas.style.display = "none";
           return;
         }
 
@@ -6769,41 +6880,16 @@ posHistory.push({
               "}",
             ].join("\n"),
           });
-          var glowTarget = new THREE.Vector3(
+          glowTarget = new THREE.Vector3(
             th0.glow[0],
             th0.glow[1],
             th0.glow[2],
           );
-          var baseTarget = new THREE.Vector3(
+          baseTarget = new THREE.Vector3(
             th0.base[0],
             th0.base[1],
             th0.base[2],
           );
-
-          function setTheme(name) {
-            if (!THEMES[name]) return;
-            document.documentElement.setAttribute("data-theme", name);
-            try {
-              localStorage.setItem("vm-theme", name);
-            } catch (e) {}
-            markActiveTheme(name);
-            glowTarget.set(
-              THEMES[name].glow[0],
-              THEMES[name].glow[1],
-              THEMES[name].glow[2],
-            );
-            baseTarget.set(
-              THEMES[name].base[0],
-              THEMES[name].base[1],
-              THEMES[name].base[2],
-            );
-            AudioFX.sweep();
-          }
-          themeSwatches.forEach(function (s) {
-            s.addEventListener("click", function () {
-              setTheme(s.getAttribute("data-set"));
-            });
-          });
 
           var points = new THREE.Points(geo, mat);
           points.frustumCulled = false;
@@ -6937,29 +7023,33 @@ posHistory.push({
             e.preventDefault();
           });
 
-          /* touch: tap fires, long press magnifies while held */
+          /* touch (hybrid desktop touchscreens): only fire if gesture started on visible canvas */
           var touchTimer = null,
-            touchMagnified = false;
+            touchMagnified = false,
+            touchOnCanvas = false;
           canvas.addEventListener("pointerdown", function (e) {
-            if (e.pointerType !== "touch") return;
+            if (e.pointerType !== "touch" || !running) return;
             e.preventDefault();
+            touchOnCanvas = true;
             touchTimer = setTimeout(function () {
               touchMagnified = true;
               setMagnify(true);
             }, 450);
           });
           window.addEventListener("pointerup", function (e) {
-            if (e.pointerType !== "touch") return;
+            if (e.pointerType !== "touch" || !touchOnCanvas) return;
+            touchOnCanvas = false;
             clearTimeout(touchTimer);
             if (touchMagnified) {
               touchMagnified = false;
               setMagnify(false);
-            } else {
+            } else if (running) {
               doBlast(e.clientX, e.clientY);
             }
           });
           window.addEventListener("pointercancel", function (e) {
-            if (e.pointerType !== "touch") return;
+            if (e.pointerType !== "touch" || !touchOnCanvas) return;
+            touchOnCanvas = false;
             clearTimeout(touchTimer);
             if (touchMagnified) {
               touchMagnified = false;
@@ -7025,7 +7115,8 @@ posHistory.push({
 
           function tick(now) {
             requestAnimationFrame(tick);
-            if (!running) return;
+            if (!running || canvas.clientWidth === 0 || canvas.clientHeight === 0)
+              return;
 
             t0 += (1 / 60) * particleSpeed;
             updateMouseLocal();
@@ -7191,10 +7282,11 @@ posHistory.push({
       /* ==============================================================
          VIDEO SLOTS · themed player, auto-mounted
          Every .video-frame in a .video-slot declares
-         <video src="videos/<name>" preload="none" playsinline loop>.
-         Nothing is fetched until the slot nears the viewport; if the
-         file exists the frame flips to .is-live and the player below
-         takes over, otherwise the "footage pending" placeholder stays.
+         <video data-src="videos/<name>.mp4" preload="none" muted playsinline loop>.
+         Nothing is fetched until the slot enters the viewport (relative
+         paths work on both GitHub Pages subpaths and custom domains).
+         Videos autoplay muted in view, pause and reset to 0:00 when
+         scrolled away, and start over from the beginning on re-entry.
         ============================================================== */
       (function () {
         "use strict";
@@ -7236,7 +7328,11 @@ posHistory.push({
           if (!v) return;
           frame.setAttribute("data-vp", "1");
 
-          var name = (v.getAttribute("src") || "").split("/").pop();
+          var src = v.getAttribute("data-src") || v.getAttribute("src") || "";
+          var name = src.split("/").pop();
+          frame._src = src;
+          if (typeof frame._inView !== "boolean") frame._inView = false;
+          frame._failed = false;
 
           /* poster overlay · big play button */
           var overlay = document.createElement("button");
@@ -7368,17 +7464,95 @@ posHistory.push({
             }
           });
 
+          function resetToStart() {
+            if (v.readyState > 0) {
+              try {
+                v.currentTime = 0;
+              } catch (e) {}
+            }
+          }
+
+          function playFromStart() {
+            if (frame._failed) return;
+            if (!v.getAttribute("src")) {
+              if (!frame._src) return;
+              v.muted = true;
+              v.preload = "auto";
+              v.src = frame._src;
+              frame.classList.add("is-loading");
+            } else if (v.readyState < 2 && !frame.classList.contains("is-live")) {
+              frame.classList.add("is-loading");
+            }
+            resetToStart();
+            syncMute();
+            var p = v.play();
+            if (p && typeof p.catch === "function") {
+              p.catch(function () {
+                if (!frame._inView) return;
+                if (!v.muted) {
+                  v.muted = true;
+                  syncMute();
+                  var p2 = v.play();
+                  if (p2 && typeof p2.catch === "function") {
+                    p2.catch(function () {
+                      frame.classList.remove("is-loading");
+                      if (v.readyState >= 1) frame.classList.add("is-live");
+                      sync();
+                    });
+                  }
+                } else {
+                  frame.classList.remove("is-loading");
+                  if (v.readyState >= 1) frame.classList.add("is-live");
+                  sync();
+                }
+              });
+            }
+          }
+
+          function stopAndReset() {
+            frame.classList.remove("is-loading");
+            if (!v.paused) v.pause();
+            resetToStart();
+            sync();
+          }
+
+          frame._playFromStart = playFromStart;
+          frame._stopAndReset = stopAndReset;
+
           v.addEventListener("loadedmetadata", function () {
-            frame.classList.add("is-live");
             paint();
+          });
+          v.addEventListener("loadeddata", function () {
+            frame.classList.remove("is-loading");
+            frame.classList.add("is-live");
+            if (!frame._inView) {
+              stopAndReset();
+              return;
+            }
+            paint();
+          });
+          v.addEventListener("canplay", function () {
+            frame.classList.remove("is-loading");
+            frame.classList.add("is-live");
+            if (!frame._inView && !v.paused) {
+              stopAndReset();
+            }
+          });
+          v.addEventListener("playing", function () {
+            if (!frame._inView) {
+              stopAndReset();
+              return;
+            }
+            frame.classList.remove("is-loading");
+            frame.classList.add("is-live");
+            sync();
           });
           v.addEventListener("error", function () {
             /* file unreadable or removed: keep / restore the placeholder */
-            if (frame.classList.contains("is-live")) {
-              frame.classList.remove("is-live", "is-playing");
-              var hint = frame.querySelector(".video-hint");
-              if (hint) hint.textContent = "video unavailable · check file";
-            }
+            frame._failed = true;
+            frame.classList.remove("is-loading", "is-live", "is-playing");
+            var hint = frame.querySelector(".video-hint");
+            if (hint) hint.textContent = "video unavailable · check file";
           });
           v.addEventListener("play", function () {
             pauseOthers(v);
@@ -7424,50 +7598,47 @@ posHistory.push({
           live.push(v);
           sync();
           syncMute();
-
-          /* probe the file now that the slot is near the viewport */
-          v.preload = "metadata";
-          try {
-            v.load();
-          } catch (e) {}
         }
 
         var frames = document.querySelectorAll(".video-frame");
 
         if (!("IntersectionObserver" in window)) {
           frames.forEach(function (f) {
-            mount(f);
+            if (f.querySelector("video")) {
+              mount(f);
+              f._inView = true;
+              if (f._playFromStart) f._playFromStart();
+            }
           });
           return;
         }
 
-        /* mount (probe) when the slot approaches the viewport */
-        var mo = new IntersectionObserver(
-          function (entries) {
-            entries.forEach(function (e) {
-              if (e.isIntersecting) {
-                mount(e.target);
-                mo.unobserve(e.target);
-              }
-            });
-          },
-          { rootMargin: "400px 0px" },
-        );
-
-        /* stop playback once the slot leaves the screen */
+        /* lazy-load + autoplay on viewport enter; pause + reset to 0:00 on exit */
         var vo = new IntersectionObserver(
           function (entries) {
             entries.forEach(function (e) {
-              var vid = e.target.querySelector("video");
-              if (vid && !e.isIntersecting && !vid.paused) vid.pause();
+              var frame = e.target;
+              if (!frame.querySelector("video")) return;
+
+              if (e.isIntersecting && e.intersectionRatio >= 0.25) {
+                if (!frame._inView) {
+                  mount(frame);
+                  frame._inView = true;
+                  if (frame._playFromStart) frame._playFromStart();
+                }
+              } else if (!e.isIntersecting) {
+                if (frame._inView) {
+                  frame._inView = false;
+                  if (frame._stopAndReset) frame._stopAndReset();
+                }
+              }
             });
           },
-          { threshold: 0 },
+          { threshold: [0, 0.25] },
         );
 
         frames.forEach(function (f) {
           if (f.querySelector("video")) {
-            mo.observe(f);
             vo.observe(f);
           }
         });
